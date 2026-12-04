@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GuardianX AI – Campus Emergency Response</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="w">
+        <h1>Guardian<span>X</span> AI</h1>
+        <p class="sub">One place to report, triage and coordinate campus emergencies.</p>
+
+        <button class="sos" id="sos">🚨 SOS – Report emergency now</button>
+
+        <div class="card" style="margin-top:14px">
+            <b>Report an incident</b>
+            <label>Type</label>
+            <select id="type">
+      <option>Medical</option><option>Fire</option><option>Security threat</option>
+      <option>Harassment</option><option>Accident</option><option>Mental health</option><option>Other</option>
+    </select>
+            <label>Location (building / room)</label>
+            <input id="loc" placeholder="e.g. Library, 2nd floor">
+            <label>What's happening?</label>
+            <textarea id="desc" rows="3" placeholder="Describe briefly..."></textarea>
+            <label>Reporter</label>
+            <select id="who"><option>Student</option><option>Staff</option><option>Faculty</option><option>Visitor</option></select>
+            <button class="btn" id="send">Submit report</button>
+            <div id="msg"></div>
+        </div>
+
+        <div class="g">
+            <div class="st"><b id="s1">0</b><small>Active</small></div>
+            <div class="st"><b id="s2">0</b><small>Critical</small></div>
+            <div class="st"><b id="s3">–</b><small>Avg response</small></div>
+        </div>
+
+        <div class="card">
+            <div class="row"><b>Responder dashboard</b><span class="mu">AI-prioritised, live</span></div>
+            <div class="tabs">
+                <button class="sm" data-f="active">Active</button>
+                <button class="sm" data-f="all">All</button>
+            </div>
+            <div id="list"></div>
+        </div>
+
+        <p class="mu">Demo build: data is stored in this browser only.</p>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
