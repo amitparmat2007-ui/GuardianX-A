@@ -9,46 +9,147 @@
 </head>
 
 <body>
-    <div class="w">
-        <h1>Guardian<span>X</span> AI</h1>
-        <p class="sub">One place to report, triage and coordinate campus emergencies.</p>
-
-        <button class="sos" id="sos">🚨 SOS – Report emergency now</button>
-
-        <div class="card" style="margin-top:14px">
-            <b>Report an incident</b>
-            <label>Type</label>
-            <select id="type">
-      <option>Medical</option><option>Fire</option><option>Security threat</option>
-      <option>Harassment</option><option>Accident</option><option>Mental health</option><option>Other</option>
-    </select>
-            <label>Location (building / room)</label>
-            <input id="loc" placeholder="e.g. Library, 2nd floor">
-            <label>What's happening?</label>
-            <textarea id="desc" rows="3" placeholder="Describe briefly..."></textarea>
-            <label>Reporter</label>
-            <select id="who"><option>Student</option><option>Staff</option><option>Faculty</option><option>Visitor</option></select>
-            <button class="btn" id="send">Submit report</button>
-            <div id="msg"></div>
-        </div>
-
-        <div class="g">
-            <div class="st"><b id="s1">0</b><small>Active</small></div>
-            <div class="st"><b id="s2">0</b><small>Critical</small></div>
-            <div class="st"><b id="s3">–</b><small>Avg response</small></div>
-        </div>
-
-        <div class="card">
-            <div class="row"><b>Responder dashboard</b><span class="mu">AI-prioritised, live</span></div>
-            <div class="tabs">
-                <button class="sm" data-f="active">Active</button>
-                <button class="sm" data-f="all">All</button>
+    <header class="top">
+        <div class="brand">🛡️ Guardian<span>X</span> AI <i id="live" class="dot"></i></div>
+        <nav class="seg" id="nav"><a href="#home">🏠 Home</a><a href="#report">📝 Report</a><a href="#dashboard">🛠️ Dashboard</a><a href="#map">🗺️ Map & Teams</a><a href="#safety">🛟 Safety</a></nav>
+        <div class="tools"><button id="snd" class="ic">🔔</button><button id="theme" class="ic">🌓</button></div>
+    </header>
+    <main class="w">
+        <section data-p="home">
+            <div class="banner ok" id="banner"><span id="btxt">Checking campus status…</span><span class="live"><i></i> LIVE · <b id="clock"></b></span></div>
+            <div class="hero">
+                <h2>Help in under 60 seconds</h2>
+                <p>Report once. Security, medical and fire teams see it instantly, ranked by AI priority.</p>
+                <div class="steps">
+                    <div><b>1</b>Pick emergency type</div>
+                    <div><b>2</b>Share your location</div>
+                    <div><b>3</b>Tap submit or SOS</div>
+                    <div><b>4</b>Responders dispatched</div>
+                </div>
             </div>
-            <div id="list"></div>
-        </div>
-
-        <p class="mu">Demo build: data is stored in this browser only.</p>
-    </div>
+            <button class="sos" id="sos">🚨 SOS<small>Tap to alert security &amp; medical team instantly</small></button>
+            <div class="g5">
+                <div class="st"><b id="hs1">0</b><small>Active incidents</small></div>
+                <div class="st crit"><b id="hs2">0</b><small>Critical now</small></div>
+                <div class="st"><b id="hs3">0</b><small>Resolved</small></div>
+                <div class="st"><b id="hs4">–</b><small>Avg response</small></div>
+                <div class="st"><b id="hs5">4/4</b><small>Teams available</small></div>
+            </div>
+            <div class="tiles"><a class="tile" href="#report"><span>📝</span><b>Report an incident</b><small>Describe what happened and where</small></a><a class="tile" href="#dashboard"><span>🛠️</span><b>Responder dashboard</b><small>Live, AI-prioritised incidents</small></a>
+                <a
+                    class="tile" href="#map"><span>🗺️</span><b>Map &amp; teams</b><small>Hotspots, team status, activity</small></a><a class="tile" href="#safety"><span>🛟</span><b>Safety guide</b><small>Contacts and quick tips</small></a></div>
+            <div class="card">
+                <div class="row">
+                    <h3>⚡ Live on campus</h3><span class="live"><i></i> LIVE · refreshes every 5 seconds</span></div>
+                <div class="cols">
+                    <div>
+                        <h3>Recent activity</h3>
+                        <div id="hfeed"></div>
+                    </div>
+                    <div>
+                        <h3>Campus zones</h3>
+                        <div class="zones" id="hzones"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>How GuardianX works</h3>
+                <div class="how">
+                    <div><em>1</em><b>Report</b>Student or staff reports in seconds, or taps SOS.</div>
+                    <div><em>2</em><b>AI triage</b>Priority and the right team are decided instantly.</div>
+                    <div><em>3</em><b>Dispatch</b>Responders see it live and mark it dispatched.</div>
+                    <div><em>4</em><b>Resolve</b>Every step is timed, so delays become visible.</div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Why GuardianX AI</h3>
+                <div class="feat">
+                    <div><span>🤖</span><b>AI priority</b>Critical cases rise to the top automatically.</div>
+                    <div><span>🚨</span><b>One-tap SOS</b>No forms when every second counts.</div>
+                    <div><span>📡</span><b>One live dashboard</b>No scattered calls and messages.</div>
+                    <div><span>📍</span><b>GPS location</b>Responders know exactly where to go.</div>
+                    <div><span>🚓</span><b>Team coordination</b>See who is free and who is busy.</div>
+                    <div><span>📱</span><b>Any device</b>Works on phone, tablet and laptop.</div>
+                </div>
+            </div>
+            <div class="foot">🛡️ GuardianX AI · Campus Emergency Response · Demo build</div>
+        </section>
+        <section data-p="report" hidden>
+            <div class="cols">
+                <div class="card">
+                    <h3>Report an incident</h3>
+                    <label>What type of emergency?</label>
+                    <div id="types" class="types"></div>
+                    <label>Location</label><input id="loc" placeholder="Building / room">
+                    <div class="chips" id="chips"></div><button class="sm" id="geo">📍 Use my location</button>
+                    <label>What’s happening?</label><textarea id="desc" rows="3" placeholder="Describe briefly..."></textarea>
+                    <label>You are a</label><select id="who"><option>Student</option><option>Staff</option><option>Faculty</option><option>Visitor</option></select>
+                    <button class="btn" id="send">Submit report</button>
+                    <div id="msg"></div>
+                </div>
+            </div>
+        </section>
+        <section data-p="safety" hidden>
+            <div class="cols">
+                <div>
+                    <div class="card">
+                        <h3>📞 Emergency contacts</h3>
+                        <div class="ct"><span>Campus Security</span><b>+91 00000 00000</b></div>
+                        <div class="ct"><span>Ambulance</span><b>108</b></div>
+                        <div class="ct"><span>Fire</span><b>101</b></div>
+                        <div class="ct"><span>Police</span><b>112</b></div>
+                    </div>
+                    <div class="card">
+                        <h3>💡 Quick safety tips</h3>
+                        <ul class="tips">
+                            <li>Stay calm and move to a safe spot first.</li>
+                            <li>Give exact building, floor and room.</li>
+                            <li>Don’t move an injured person unless there is danger.</li>
+                            <li>Stay on the line when responders contact you.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section data-p="dashboard" hidden>
+            <div class="g4">
+                <div class="st"><b id="s1">0</b><small>Active</small></div>
+                <div class="st crit"><b id="s2">0</b><small>Critical</small></div>
+                <div class="st"><b id="s3">0</b><small>Resolved</small></div>
+                <div class="st"><b id="s4">–</b><small>Avg response</small></div>
+            </div>
+            <div class="cols">
+                <div class="card" style="flex:2">
+                    <div class="bar"><input id="search" placeholder="🔍 Search location, type, details"><select id="pri"><option value="all">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+                    <div class="tabs" id="tabs"><button data-s="active" class="on">Active</button><button data-s="resolved">Resolved</button><button data-s="all">All</button></div>
+                    <div id="list"></div>
+                </div>
+            </div>
+        </section>
+        <section data-p="map" hidden>
+            <div class="cols">
+                <div>
+                    <div class="card">
+                        <h3>📊 Incidents by type</h3>
+                        <div id="bars"></div>
+                    </div>
+                    <div class="card">
+                        <h3>🗺️ Campus hotspots</h3>
+                        <div class="zones" id="map"></div>
+                    </div>
+                    <div class="card">
+                        <h3>🚓 Response teams</h3>
+                        <div id="teams"></div>
+                    </div>
+                    <div class="card">
+                        <h3>⏱️ Live activity</h3>
+                        <div id="feed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="toasts"></div>
     <script src="script.js"></script>
 </body>
 
